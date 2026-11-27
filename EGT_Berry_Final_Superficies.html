@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+<title>EGT Berry | Biofortificación de fresa con ergotioneína</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<style>
+/* ===== COLORES Y TIPOGRAFÍA: modifique aquí los tokens ===== */
+:root{--bg:#fbf3f1;--paper:#fffdfb;--ink:#1c2b24;--soft:#5b6b63;--berry:#c2304f;--leaf:#2e6b4f;--seed:#e9b949;--line:#e3cfcb;--deep:#12291f;--stage:#183829}
+@media(prefers-color-scheme:dark){:root{--bg:#14201a;--paper:#1c2e25;--ink:#f3e9e6;--soft:#a9b9b0;--berry:#ee6a86;--line:#2f4439}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Public Sans",system-ui,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",sans-serif;line-height:1.07;letter-spacing:-.02em;margin:0}
+a{color:var(--berry)}.wrap{max-width:1080px;margin:auto;padding:0 22px}
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar .wrap{display:flex;gap:12px;align-items:center;min-height:54px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.bar b{font:800 19px "Bricolage Grotesque";margin-right:auto}
+.bar a{color:var(--soft);text-decoration:none;font-size:14px;font-weight:600}
+button{font:600 14px "Public Sans";cursor:pointer;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:8px 13px}
+button.go{background:var(--berry);border-color:var(--berry);color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--seed);outline-offset:2px}
+.editing [contenteditable]{outline:1.5px dashed var(--seed);outline-offset:3px;border-radius:4px;cursor:text}
+.editing [contenteditable]:focus{outline:2px solid var(--berry);background:#e9b94922}
+#hint{display:none;background:var(--seed);color:#2a2000;font-size:14px;text-align:center;padding:7px}.editing #hint{display:block}
+.hero{padding:62px 0 46px;display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,70px);font-weight:800}
+.hero p{font-size:19px;color:var(--soft);max-width:34em;margin:16px 0 0}
+.aviso{font-size:14px;border-left:4px solid var(--seed);padding:2px 0 2px 12px;margin-top:22px;max-width:36em;color:var(--soft)}
+.btn{display:inline-block;background:var(--berry);color:#fff;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;margin:20px 8px 0 0}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.berry{width:100%;max-width:290px;justify-self:center}
+.rows{padding:30px 0 56px}.rows h2{font-size:clamp(26px,4vw,40px);margin-bottom:18px}
+.row{display:grid;grid-template-columns:210px 1fr;gap:20px;padding:15px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row b{font:800 20px "Bricolage Grotesque";color:var(--leaf)}.row span{color:var(--soft)}
+/* ----- deck oscuro ----- */
+#deck{background:var(--deep);padding:36px 0 30px;color:#f6ece9;scroll-margin-top:60px}
+#deck>.wrap>h2{color:#fff;font-size:24px;margin-bottom:12px}
+.stage{background:var(--stage);color:#f6ece9;border:1px solid #ffffff22;border-radius:18px;min-height:min(76svh,600px)}
+.slide{display:none;padding:40px clamp(20px,5vw,60px);flex-direction:column;justify-content:center;gap:16px;min-height:inherit}
+.slide.on{display:flex;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.slide h3{font-size:clamp(26px,4vw,48px);font-weight:800;color:#fff;max-width:18em}
+.slide p{margin:0;max-width:44em;color:#d7e4dc}
+.k{font-size:14px;font-weight:600;color:var(--seed)}
+.g2,.g3,.g4{display:grid;gap:12px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.box{background:#ffffff12;border:1px solid #ffffff22;border-radius:12px;padding:14px 16px}
+.box b{display:block;font:800 18px "Bricolage Grotesque";color:#fff;margin-bottom:3px}.box span{font-size:15px;color:#cfe0d6}
+.big{font:800 clamp(22px,3vw,34px) "Bricolage Grotesque";line-height:1.05;color:#fff}
+.flow{display:flex;gap:10px;flex-wrap:wrap}.flow>div{flex:1;min-width:150px;background:#ffffff12;border:1px solid #ffffff22;border-radius:12px;padding:13px}
+.flow>div.falta{background:#c2304f33;border:1px dashed #ff8fa6}.flow small{display:block;color:#a8c1b3;font-size:13px;margin-top:3px}
+.tl{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.tl div{border-top:4px solid #3f8a68;padding-top:7px;font-size:13.5px;color:#d7e4dc}
+.tl div.clave{border-color:#ff8fa6}.tl b{display:block;color:#fff;font-size:14.5px}
+/* ----- simulador ----- */
+.sim{display:grid;gap:12px}
+.fld{background:#ffffff12;border:1px solid #ffffff22;border-radius:10px;padding:10px 12px}
+.fld label{display:block;font-size:13px;color:#cfe0d6;margin-bottom:5px}
+.fld select,.fld input[type=number]{width:100%;padding:8px;border-radius:8px;border:1px solid #ffffff44;background:#0e2218;color:#fff;font:inherit}
+.fld input[type=range]{width:100%;accent-color:#ff8fa6}
+.fun div{height:44px;border-radius:8px;display:flex;align-items:center;gap:.4em;padding:0 14px;margin:6px 0;font-weight:600;font-size:15px;background:#2e6b4f;color:#fff;white-space:nowrap;min-width:240px;transition:width .25s;overflow:hidden}
+.fun div:nth-child(4){background:#c2304f}
+.fine{font-size:13px!important;color:#a8c1b3!important}
+.rst{align-self:flex-start;background:#ffffff1a;color:#fff;border-color:#ffffff44}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.arr{width:44px;height:44px;border-radius:50%;font-size:20px;padding:0;background:#ffffff1a;color:#fff;border-color:#ffffff40}
+.dots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.dots button{width:11px;height:11px;border-radius:50%;padding:0;border:0;background:#ffffff40}.dots button.on{background:var(--seed);transform:scale(1.3)}
+.refs{padding:38px 0}.refs h2{font-size:26px;margin-bottom:10px}.refs li{font-size:14px;color:var(--soft);margin:6px 0}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:20px 0 40px}
+@media(max-width:760px){.hero,.g2,.g3,.g4,.row{grid-template-columns:1fr}.tl{grid-template-columns:1fr 1fr}.berry{max-width:180px}.row{gap:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide.on{animation:none}.fun div{transition:none}}
+</style></head><body class="" id="artifacts-component-root-html">
+<div class="bar"><div class="wrap">
+<b>EGT Berry</b>
+<a href="#proyecto">Proyecto</a>
+<a href="#deck">Estrategia comercial</a>
+<a href="#fuentes">Fuentes</a>
+</div></div>
+<main>
+<!-- ================= PORTADA: un renglón por texto ================= -->
+<div class="wrap hero" id="inicio"><div>
+<h1>Fresa<br/>biofortificada con ergotioneína mediante <i>Streptomyces</i></h1>
+<p>Proyecto: uso de una bacteria edáfica del género <i>Streptomyces</i> para evaluar la acumulación de ergotioneína (EGT) en fresa. La EGT es un compuesto antioxidante que el organismo humano no sintetiza. La posible extensión de vida de anaquel es una hipótesis por validar.</p>
+<div class="aviso">Hipótesis en proceso de validación.<br/>Proyecto de base científico-tecnológica.<br/>Founder: Tania Rodríguez Calzada</div>
+<a class="btn" href="#deck">Ver estrategia comercial</a><a class="btn ghost" href="#proyecto">Revisar el proyecto</a>
+</div>
+<svg aria-label="Ilustración de una fresa" class="berry" role="img" viewbox="0 0 200 220"><path d="M100 205C48 180 22 128 36 86c10-30 40-34 64-24 24-10 54-6 64 24 14 42-12 94-64 119z" fill="#c2304f"></path><g fill="#e9b949"><ellipse cx="70" cy="100" rx="4" ry="6"></ellipse><ellipse cx="100" cy="92" rx="4" ry="6"></ellipse><ellipse cx="130" cy="100" rx="4" ry="6"></ellipse><ellipse cx="82" cy="130" rx="4" ry="6"></ellipse><ellipse cx="118" cy="130" rx="4" ry="6"></ellipse><ellipse cx="100" cy="158" rx="4" ry="6"></ellipse><ellipse cx="64" cy="128" rx="4" ry="6"></ellipse><ellipse cx="136" cy="128" rx="4" ry="6"></ellipse></g><path d="M100 56c-18-26-44-22-52-12 18 0 30 4 40 14-14-2-26 6-32 16 20-8 36-4 44 4 8-8 24-12 44-4-6-10-18-18-32-16 10-10 22-14 40-14-8-10-34-14-52 12z" fill="#2e6b4f"></path></svg>
+</div>
+<!-- ================= PROYECTO: cada .row es una fila (título + texto) ================= -->
+<section class="rows" id="proyecto"><div class="wrap">
+<h2>Fundamentos del proyecto</h2>
+<div class="row"><b>El compuesto: </b><span>La ergotioneína (EGT) es un aminoácido con capacidad antioxidante y función antienvejecimiento. Los seres humanos la obtienen exclusivamente de la dieta y disponen de un transportador celular específico para su captación. Tras la degradación del suelo por prácticas extensivas, este aminoácido se ha ido perdiendo de la cadena agroalimentaria.</span></div>
+<div class="row"><b>El microorganismo: </b><span>Diversas cepas de <i>Streptomyces</i> colonizan la fresa y se asocian con promoción del crecimiento y biocontrol. La especie <i>S. coelicolor</i> produce EGT y, como antecedente, al ser inoculada desde manejo en campo (suelo), elevó su contenido en tejidos de trigo.</span></div>
+<div class="row"><b>Oportunidad Biotech: </b><span>Existe la oportunidad de evaluar si el fruto de fresa inoculada con una cepa productora de EGT acumula el compuesto en concentraciones medibles, de forma segura y reproducible.</span></div>
+<div class="row"><b>Oportunidad de mercado: </b><span>De confirmarse la hipótesis, el tratamiento microbiano podría comercializarse o licenciarse a viveros y productores, y la fruta diferenciarse por su contenido verificable de EGT, con beneficios en biofortificación y extensión de la vida de anaquel del producto en fresco.</span></div>
+</div></section>
+<!-- ================= ESTRATEGIA COMERCIAL: cada .slide es una diapositiva ================= -->
+<section id="deck"><div class="wrap">
+<h2>Estrategia comercial</h2>
+<div class="stage" id="stage">
+<!-- ---------- DIAPOSITIVA 1: resumen ---------- -->
+<div class="slide on">
+<span class="k">Resumen ejecutivo</span>
+<h3>Tecnología microbiana para biofortificación de fresa con ergotioneína</h3>
+<p>Alcance inicial: fresa fresca producida en campo. Expansión potencial a otras berries, condicionada a evidencia específica por cultivo. La extensión de vida de anaquel es una hipótesis independiente, igualmente por validar.</p>
+<div class="g3">
+<div class="box"> <b>Producto primario (B2B)</b><span>Inoculante de <i>Streptomyces</i> y protocolo de aplicación, sujetos a validación y autorización.</span></div>
+<div class="box"><b>Producto derivado (B2C)</b><span>Fresa fresca con contenido de EGT verificable; comercialización mediante socios productores.</span></div>
+<div class="box"><b>Estado actual: </b><span>Hipótesis sustentada en literatura; por construirse la validación experimental y comercial.</span></div>
+</div>
+</div>
+<!-- ---------- DIAPOSITIVA 2: problema y oportunidad ---------- -->
+<div class="slide">
+<span class="k">Problema y oportunidad</span>
+<h3>Un nutriente de bajo consumo en la dieta habitual</h3>
+<p>La EGT se obtiene a través de alimentos como hongos, leguminosas y salvado de avena, particularmente originarios de suelos con una población microbiana saludable; el resto de la dieta aporta cantidades reducidas, particularmente berries y cereales. La fresa es un fruto de consumo en fresco, de alta demanda y oferta durante todo el año, por lo que constituye un vehículo potencial que, de acuerdo con la literatura revisada, no ha sido evaluado.</p>
+<div class="g2">
+<div class="box"><b>Evidencia disponible</b><span>La fresa aloja <i>Streptomyces</i> endófitos (Kim 2019; Pupakdeepan 2023; Worsley 2020) y <i>S. coelicolor</i> incrementó la EGT en trigo (Pipinos 2025).</span></div>
+<div class="box"><b>Brecha por resolver</b><span>Cuantificación de EGT en fruto de fresa tras la inoculación, con inocuidad y reproducibilidad demostradas. Posibilidad de extender el estudio a otras berries.</span></div>
+</div>
+</div>
+<!-- ---------- DIAPOSITIVA 3: enfoque científico ---------- -->
+<div class="slide">
+<span class="k">Enfoque científico</span>
+<h3>Integración de líneas de evidencia previamente independientes</h3>
+<div class="box">
+<div class="box"><b>Endofitismo</b><span><i>Streptomyces</i> coloniza tejidos de fresa (<small>Kim 2019; Pupakdeepan 2023)</small></span></div>
+<div class="box"><b>Biosíntesis</b><span><i>S. coelicolor</i> produce EGT; la libera y transfiere directamente a la planta (<small>Pipinos 2025, en trigo)</small></span></div>
+<div class="box"><b>Especificidad</b><span>Colonización y efecto dependen de la cepa (<small>Worsley 2020)</small></span></div>
+<div class="box"><b>Hipótesis nueva</b><span>EGT cuantificable en el fruto de fresa <small> (Milestone científico-tecnológico central)</small></span></div>
+</div>
+<p>El efecto se determinará con un método analítico validado y controles sin inocular.</p>
+</div>
+<!-- ---------- DIAPOSITIVA 4: mercado (simulador descendente) ---------- -->
+<div class="slide"><span class="k">Mercado · TAM / SAM / SOM</span><h3>Mercado del inoculante: superficie potencial de cultivo</h3><div class="sim g3"><div class="fld"><label for="base">TAM · superficie mundial de fresa (ha, supuesto)</label><input id="base" min="0" placeholder="Por verificar" title="Supuesto ilustrativo no verificado" type="number" value="150000"/></div><div class="fld"><label for="sam">SAM · superficie elegible en México (ha, supuesto)</label><input id="sam" min="0" placeholder="Por verificar" title="Supuesto ilustrativo no verificado" type="number" value="54000"/></div><div class="fld"><label for="som">SOM · superficie capturable (ha/ciclo, supuesto)</label><input id="som" min="0" placeholder="Por definir" title="Supuesto ilustrativo no verificado" type="number" value="5400"/></div></div><p class="fine" id="marketStatus">Escenario ilustrativo de superficie; cifras no verificadas.</p><p class="fine">TAM: superficie mundial de fresa. SAM: superficie mexicana compatible con el producto, canal y autorización. SOM: hectáreas alcanzables en un horizonte comercial definido, según capacidad, contratos y adopción. Fuentes pendientes: FAOSTAT y SIAP (mismo año y definición de superficie). No son estimaciones verificadas.</p><button class="rst" id="rst1">Restablecer escenario</button></div>
+<!-- ---------- DIAPOSITIVA 5: modelo de ingresos ---------- -->
+<div class="slide"><span class="k">Alcance del producto y modelo de ingresos</span><h3>Inoculante B2B como producto inicial; fruta diferenciada como expansión</h3><div class="g2"><div class="box"><b>Venta B2B</b><span>Inoculante y protocolo para viveros y productores; cobro por kg o hectárea tratada.</span></div><div class="box"><b>Licenciamiento B2B</b><span>Regalías a través de fabricantes de bioinsumos, sujeto a derechos de explotación.</span></div><div class="box"><b>Fruta diferenciada B2C</b><span>Venta de fresa mediante socios comerciales. Ingreso propio limitado al margen o participación contractual acordada.</span></div><div class="box"><b>Expansión</b><span>Otras berries y vida de anaquel: oportunidades sujetas a validación independiente.</span></div></div><p>Mercado de fruta: <br/>TAM = valor mundial de fresa fresca<br/>SAM = valor de los segmentos y canales elegibles<br/>SOM = kg comercializables × precio de venta. <br/>El ingreso de EGT Berry depende de su participación contractual. No sumar ventas de fruta de terceros al ingreso del inoculante.</p><p class="fine">La referencia original de importaciones estadounidenses sirve como contexto comercial, no como TAM del inoculante. Su cifra y año requieren verificación.</p></div>
+<!-- ---------- DIAPOSITIVA 6: escenario ascendente ---------- -->
+<div class="slide">
+<span class="k">Venta de inoculante (B2B)</span>
+<h3>Ingreso por hectárea tratada</h3>
+<div class="sim g3">
+<div class="fld"><label for="pr">Precio por kg de inoculante</label><input id="pr" min="0" type="number" value="500"/></div>
+<div class="fld"><label for="dose">Dosis por hectárea y aplicación (kg/ha)</label><input id="dose" min="0" step="0.1" type="number" value="1"/></div>
+<div class="fld"><label for="ap">Aplicaciones por ciclo (máximo 3)</label><input id="ap" max="3" min="0" onchange="this.value=Math.max(0,Math.min(3,Math.floor(Number(this.value)||0)));calc()" step="1" type="number" value="3"/></div>
+<div class="fld"><label for="cur">Moneda</label><select id="cur"><option>USD</option><option selected="">MXN</option></select></div>
+<div class="fld"><label for="ha">Hectáreas tratadas (por definir)</label><input id="ha" min="0" placeholder="Sin dato" title="Supuesto ilustrativo no verificado" type="number" value="54000"/></div>
+<div class="fld"><label for="co">Costo de producción por kg (por definir)</label><input id="co" min="0" placeholder="Sin dato" type="number" value="250"/></div>
+</div>
+<div class="g3">
+<div class="box"><span>Ingreso por hectárea y ciclo</span><div class="big" id="oP">MXN 1,500</div></div>
+<div class="box"><span>Ingreso total por ciclo</span><div class="big" id="oR">MXN 81,000,000</div></div>
+<div class="box"><span>Contribución antes de otros costos</span><div class="big" id="oM">MXN 40,500,000</div></div>
+</div>
+<p class="fine">Ingreso por hectárea = precio por kg × dosis × aplicaciones por ciclo. Los valores iniciales son supuestos del proyecto, no precios ni dosis validados. El margen mostrado descuenta únicamente el costo de producción por kg.</p>
+<button class="rst" id="rst2" type="button">Restablecer escenario</button>
+</div>
+<!-- ---------- DIAPOSITIVA 7: reducción de riesgo ---------- -->
+<div class="slide">
+<span class="k">Reducción de riesgo</span>
+<h3>Inversión escalonada con criterios de avance por etapa</h3>
+<div class="tl">
+<div><b>0. Cepa</b>Derechos y MTA</div>
+<div><b>1. Identidad</b>Seguridad y EGT</div>
+<div><b>2. Fresa</b>Compatibilidad</div>
+<div class="clave"><b>3. Fruto</b>Hito central: EGT medible</div>
+<div><b>4. Formulación</b>Escalamiento</div>
+<div><b>5. PI y regulación</b>Libertad de operación</div>
+<div><b>6. Mercado</b>Disposición a pagar</div>
+</div>
+<p>Cada etapa avanza únicamente con evidencia documental satisfactoria y desde un análisis de De-risk de cada Milestone. El mayor incremento de valor se alcanza en la etapa 3.</p>
+</div>
+<!-- ---------- DIAPOSITIVA 8: PI y regulación ---------- -->
+<div class="slide">
+<span class="k">Propiedad intelectual y regulación</span>
+<h3>La adquisición de una cepa no otorga libertad de operación; IMPORTANTE: identificar los marcos regulatorios</h3>
+<div class="g2">
+<div class="box"><b>Propiedad intelectual</b><span>Revisión del Material Transfer Agreement (MTA), de anterioridades y de libertad de operación por jurisdicción, así como decisión sobre patentamiento previa a la publicación de resultados.</span></div>
+<div class="box"><b>Regulación México y EE. UU.</b><span>La seguridad de la EGT purificada no autoriza la inoculación de fresa con un microorganismo vivo. Se requiere clasificación escrita (SENASICA, COFEPRIS, FDA, EPA, según el producto). Para esto es clave realizar los ensayos de efectividad biológica en campo y de bioseguridad de acuerdo con la normativa vigente.</span></div>
+</div>
+<p>No se formularán declaraciones de prevención o tratamiento de enfermedades sin soporte científico y autorización correspondiente.</p>
+</div>
+<!-- ---------- DIAPOSITIVA 9: requerimientos ---------- -->
+<div class="slide">
+<span class="k">Requerimientos inmediatos</span>
+<h3>Recursos necesarios para alcanzar el hito de EGT en fruto</h3>
+<div class="g2">
+<div class="box"><b>Acceso a la cepa</b><span>Proveedor con MTA claro y usos comerciales definidos.</span></div>
+<div class="box"><b>Capacidad analítica</b><span>Laboratorio con LC-MS/MS para cuantificar EGT en fruto.</span></div>
+<div class="box"><b>Asesoría especializada</b><span>Propiedad intelectual, libertad de operación y consulta regulatoria.</span></div>
+<div class="box"><b>Socio productor</b><span>Vivero o unidad de producción para ensayos confinados y piloto posterior.</span></div>
+</div>
+</div>
+</div>
+<div class="nav"><button aria-label="Diapositiva anterior" class="arr" id="pv" type="button">←</button><div class="dots" id="dots"></div><button aria-label="Diapositiva siguiente" class="arr" id="nx" type="button">→</button></div>
+</div></section>
+<!-- ================= FUENTES: un <li> por referencia ================= -->
+<section class="refs" id="fuentes"><div class="wrap"><h2>Fuentes</h2><ol>
+<li>Kim, D.-R. et al. (2019). A mutualistic interaction between Streptomyces bacteria, strawberry plants and pollinating bees. Nature Communications, 10, 4802. doi:10.1038/s41467-019-12785-3</li>
+<li>Pupakdeepan, W. et al. (2023). Plant growth promoting and colonization of endophytic Streptomyces albus CINv1 against strawberry anthracnose. Horticulturae, 9(7), 766. doi:10.3390/horticulturae9070766</li>
+<li>Worsley, S. F. et al. (2020). Streptomyces endophytes promote host health and enhance growth across plant species. Applied and Environmental Microbiology, 86(16), e01053-20. doi:10.1128/AEM.01053-20</li>
+<li>Pipinos, A. et al. (2025). Streptomyces coelicolor-plant association facilitates ergothioneine uptake in Triticum aestivum. Frontiers in Microbiology, 16, 1637050. doi:10.3389/fmicb.2025.1637050</li>
+<li>Mercado: USDA ERS, FAOSTAT, SIAP, UN Comtrade.</li>
+</ol></div></section>
+</main>
+<footer>EGT Berry · Documento de trabajo, octubre 2026 · No constituye validación comercial ni autorización sanitaria</footer>
+<script>
+/* ===== Navegación ===== */
+const S=[...document.querySelectorAll('.slide')],D=document.getElementById('dots');let i=0;
+S.forEach((_,n)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Diapositiva '+(n+1));b.onclick=()=>go(n);D.appendChild(b)});
+function go(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));[...D.children].forEach((b,k)=>b.classList.toggle('on',k===i))}
+pv.onclick=()=>go(i-1);nx.onclick=()=>go(i+1);
+document.addEventListener('keydown',e=>{if(document.body.classList.contains('editing')||e.target.matches('input,select,textarea'))return;const r=stage.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+/* ===== Simulador TAM / SAM / SOM ===== */
+const $=id=>document.getElementById(id),v=id=>Number($(id).value)||0;
+const usd=n=>'USD '+n.toLocaleString('en-US',{maximumFractionDigits:2});
+const w=(val,max)=>Math.max(26,100*Math.log10(1+Math.max(val,0))/Math.log10(1+Math.max(max,1)))+'%';
+function calc(){
+ const pr=Math.max(0,v('pr')),dose=Math.max(0,v('dose')),ap=Math.max(0,Math.min(Math.floor(v('ap')),3)),cur=$('cur').value,perHa=pr*dose*ap;
+ const fm=n=>cur+' '+n.toLocaleString('en-US',{maximumFractionDigits:2});
+ const hasHa=$('ha').value!=='',hasCo=$('co').value!=='';
+ const ids=['base','sam','som'], vals=ids.map(v), valid=vals.every(x=>x>=0)&&(!($('base').value&&$('sam').value)||vals[1]<=vals[0])&&(!($('sam').value&&$('som').value)||vals[2]<=vals[1]);
+ $('marketStatus').textContent=valid?'Escenario ilustrativo de superficie; cifras no verificadas.':'Revisar superficies: SOM ≤ SAM ≤ TAM.';
+ $('oP').textContent=fm(perHa);
+ $('oR').textContent=hasHa?fm(perHa*v('ha')):'Ingrese hectáreas';
+ $('oM').textContent=(hasHa&&hasCo)?fm((pr-v('co'))*dose*ap*v('ha')):'Por definir';
+}
+const DEF1={base:150000,sam:54000,som:5400},DEF2={pr:500,dose:1,ap:3,cur:'MXN',ha:54000,co:250};
+const reset=d=>{Object.entries(d).forEach(([k,x])=>$(k).value=x);calc()};
+rst1.onclick=()=>reset(DEF1);rst2.onclick=()=>reset(DEF2);
+[...Object.keys(DEF1),...Object.keys(DEF2)].forEach(k=>$(k).addEventListener('input',calc));
+calc();go(0);
+</script>
+</body></html>
